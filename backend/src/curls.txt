@@ -1,0 +1,7 @@
+curl --request POST \
+     --url http://localhost:3000/api/v1/books \
+     --header 'content-type: application/json' \
+     --data '{"title": "Chidume", "authorId": "b3650517-7689-4e73-8f78-6e712a0cbe2c", "description": "New Book", "publishedYear": 1990}'
+
+
+curl --request POST --url http://localhost:3000/api/v1/authors --header 'content-type: application/json' --data '{"name": "J.K Rowling", "bio": "Fantasy" }'
