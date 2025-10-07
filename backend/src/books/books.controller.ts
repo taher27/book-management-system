@@ -34,12 +34,22 @@ export class BooksController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateBookDto: UpdateBookDto) {
-    return this.booksService.update(+id, updateBookDto);
+  async update(@Param('id') id: string, @Body() updateBookDto: UpdateBookDto) {
+    const book = await this.booksService.update(id, updateBookDto);
+    return {
+      success: true,
+      message: 'Book updated successfully',
+      data: book,
+    }
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.booksService.remove(+id);
+  async remove(@Param('id') id: string){
+    const book = await this.booksService.remove(id);
+    return {
+      success: true,
+      message: 'Book deleted successfully',
+      data: book,
+    }
   }
 }

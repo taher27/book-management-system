@@ -13,6 +13,12 @@ export class AuthorsService {
   ) {}
 
   async create(createAuthorDto: CreateAuthorDto): Promise<Author> {
+    // check for empty name in the payload
+    if (!createAuthorDto.name) {
+      throw new BadRequestException({
+        message: "Name cannot be empty",
+      });
+    }
     const newAuthor = this.authorsRepository.create(createAuthorDto);
     return await this.authorsRepository.save(newAuthor);
   }
@@ -31,11 +37,30 @@ export class AuthorsService {
     return author;
   }
 
-  update(id: string, updateAuthorDto: UpdateAuthorDto) {
-    return `This action updates a #${id} author`;
+  async update(id: string, updateAuthorDto: UpdateAuthorDto): Promise<Author> {
+    // check for empty name in the payload
+    if (!updateAuthorDto.name) {
+      throw new BadRequestException({
+        message: "Name cannot be empty",
+      });
+    }
+    const author = await this.authorsRepository.findOne({ where: { id } });
+    if (!author) {
+      throw new BadRequestException({
+        message: `Author with ID ${id} not found`,
+      });
+    }
+    const updatedAuthor = this.authorsRepository.merge(author, updateAuthorDto);
+    return await this.authorsRepository.save(updatedAuthor);
   }
 
-  remove(id: string) {
-    return `This action removes a #${id} author`;
+  async remove(id: string):Promise<Author> {
+    const author = await this.authorsRepository.findOne({ where: { id } });
+    if (!author) {
+      throw new BadRequestException({
+        message: `Author with ID ${id} not found`,
+      });
+    }
+    return await this.authorsRepository.remove(author); 
   }
 }

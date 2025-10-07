@@ -3,5 +3,30 @@ curl --request POST \
      --header 'content-type: application/json' \
      --data '{"title": "Chidume", "authorId": "b3650517-7689-4e73-8f78-6e712a0cbe2c", "description": "New Book", "publishedYear": 1990}'
 
+curl --request PATCH \
+  --url http://localhost:3000/api/v1/books/46774d9f-2d34-4278-98d3-8fea2d30d44d \
+  --header "Content-Type: application/json" \
+  --data '{"title": "Updated Book Title", "publishedYear": 2024, "authorId":"b3650517-7689-4e73-8f78-6e712a0cbe2c"}'
 
-curl --request POST --url http://localhost:3000/api/v1/authors --header 'content-type: application/json' --data '{"name": "J.K Rowling", "bio": "Fantasy" }'
+  curl --request DELETE \
+  --url http://localhost:3000/api/v1/books/46774d9f-2d34-4278-98d3-8fea2d30d44d
+
+
+  curl --request GET \
+  --url http://localhost:3000/api/v1/books \
+  --header "Accept: application/json" | jq
+
+
+// Authors
+
+  curl --request POST --url http://localhost:3000/api/v1/authors --header 'content-type: application/json' --data '{"name": "J.K Rowling", "bio": "Fantasy" }' | jq
+
+
+curl --request PATCH \
+  --url http://localhost:3000/api/v1/authors/bb0b28e4-3c4e-4d3c-92d3-1ca2aeec24f5 \
+  --header "Content-Type: application/json" \
+  --data '{"name": "Imtiyaz Ali", "bio": "Romance"}'
+
+
+  curl --request DELETE \
+  --url http://localhost:3000/api/v1/authors/615405c1-bd48-4077-ab46-cd5a8b77df88

@@ -14,6 +14,12 @@ export class BooksService {
 
   // create Book
   async create(createBookDto: CreateBookDto): Promise<Book> {
+    // check for empty title and authorid
+    if (!createBookDto.title || !createBookDto.authorId) {
+      throw new BadRequestException({
+        message: "Title and authorId are required",
+      });
+    }
     const newBook = this.booksRepository.create(createBookDto);
     return await this.booksRepository.save(newBook);
   }
@@ -34,11 +40,30 @@ export class BooksService {
     return book;
   }
 
-  update(id: number, updateBookDto: UpdateBookDto) {
-    return `This action updates a #${id} book`;
+  async update(id: string, updateBookDto: UpdateBookDto): Promise<Book> {
+    // check for empty title and authorid
+    if (!updateBookDto.title || !updateBookDto.authorId) {
+      throw new BadRequestException({
+        message: "Title and authorId are required",
+      });
+    }
+    const book = await this.booksRepository.findOne({ where: { id } });
+    if (!book) {
+      throw new BadRequestException({
+        message: `Book with ID ${id} not found`, 
+      });
+    }
+    const updatedBook = this.booksRepository.merge(book, updateBookDto); 
+    return await this.booksRepository.save(updatedBook);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} book`;
+  async remove(id: string) :Promise<Book>  {
+    const book = await this.booksRepository.findOne({ where: { id } });
+    if (!book) {
+      throw new BadRequestException({
+        message: `Book with ID ${id} not found`,
+      });
+    }
+    return await this.booksRepository.remove(book);
   }
 }

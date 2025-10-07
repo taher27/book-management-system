@@ -24,8 +24,8 @@ export class AuthorsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    const author = this.authorsService.findOne(id);
+  async findOne(@Param('id') id: string) {
+    const author = await this.authorsService.findOne(id);
     return {
       success: true,
       message: 'Author retrieved successfully',
@@ -34,12 +34,22 @@ export class AuthorsController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateAuthorDto: UpdateAuthorDto) {
-    return this.authorsService.update(id, updateAuthorDto);
+  async update(@Param('id') id: string, @Body() updateAuthorDto: UpdateAuthorDto) {
+    const author = await this.authorsService.update(id, updateAuthorDto);    
+    return {
+      success: true,
+      message: 'Author updated successfully',
+      data: author,
+    }
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.authorsService.remove(id);
+  async remove(@Param('id') id: string) {
+    const author = await this.authorsService.remove(id);
+    return {
+      success: true,
+      message: 'Author deleted successfully',
+      data: author,
+    }
   }
 }
